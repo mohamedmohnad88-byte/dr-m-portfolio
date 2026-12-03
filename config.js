@@ -1,93 +1,48 @@
-// config.js - Single source of truth for all content and settings
+// config.js — single source of truth
 export const CONFIG = {
-  // Personal Info
   name: "Dr_M",
-  age: 18,
-  tagline: "طالب برمجة وتصميم | بعمل مواقع تخلي براندك شكله غالي",
-  title: "Dr_M | مطور ومصمم واجهات",
-  description: "Dr_M - طالب برمجة وتصميم (18 سنة). أبني مواقع براند مميزة، متاجر بلوحة تحكم، وصفحات طلب واتساب. تواصل على واتساب.",
-
-  // Contact
-  whatsapp: "20XXXXXXXXXX",
-  email: "dr.m@example.com",
-  github: "https://github.com/dr-m",
-  linkedin: "https://linkedin.com/in/dr-m",
-  twitter: "https://x.com/dr_m",
-
-  // Theme
-  accent: "dual", // "cyan" | "gold" | "dual"
-
-  // Work Projects (Real projects, no fake clients/prices)
+  whatsapp: "20XXXXXXXXXX", // placeholder — replace with the real number
+  whatsappMessage: {
+    ar: "أهلاً Dr_M، شفت موقعك وعايز أكلمك عن مشروع.",
+    en: "Hey Dr_M, I saw your site and want to talk about a project."
+  },
   work: [
     {
-      id: "honey-brand",
-      title: "موقع علامة عسل",
-      category: "موقع براند + متجر",
-      description: "هوية بصرية كاملة ومتجر إلكتروني مع لوحة تحكم للتاجر لإدارة المنتجات والطلبات",
-      image: "./placeholder-work-1.svg",
-      liveUrl: "#",
-      tags: ["Next.js", "GSAP", "Supabase", "RTL", "Admin Panel"]
+      index: "01",
+      title: { ar: "علامة عسل", en: "Honey Brand" },
+      category: { ar: "هوية + متجر بطلبات واتساب", en: "Identity + store with WhatsApp orders" },
+      year: "2026",
+      liveUrl: "https://mohamedmohnad88-byte.github.io/honey-seller-template/"
     },
     {
-      id: "handmade-bags",
-      title: "موقع حقائب يدوية",
-      category: "متجر إلكتروني",
-      description: "متجر بنظام طلب واتساب، لوحة مخزون، وتصميم يعكس الحرفية والجودة",
-      image: "./placeholder-work-2.svg",
-      liveUrl: "#",
-      tags: ["Vite", "Three.js", "Tailwind", "WhatsApp Orders", "Admin Panel"]
+      index: "02",
+      title: { ar: "حقائب يدوية", en: "Handmade Bags" },
+      category: { ar: "متجر + لوحة تحكم مخزون", en: "Store + inventory dashboard" },
+      year: "2026",
+      liveUrl: "https://mohamedmohnad88-byte.github.io/handmade-bags-template/"
     }
   ],
-
-  // Services
   services: [
     {
-      icon: "globe",
-      title: "مواقع براند مميزة",
-      desc: "هوية بصرية كاملة + موقع يبيع من أول انطباع مع أنيميشن سينمائية"
+      index: "01",
+      title: { ar: "مواقع براند", en: "Brand websites" },
+      desc: { ar: "هوية وموقع يبيع من أول انطباع — تصميم سينمائي بحركة مدروسة.", en: "Identity and a site that sells at first glance — cinematic design, deliberate motion." }
     },
     {
-      icon: "store",
-      title: "متاجر إلكترونية بلوحة تحكم",
-      desc: "تدير منتجاتك وطلباتك بنفسك بلا سطر كود واحد، عربية 100%"
+      index: "02",
+      title: { ar: "متاجر بلوحة تحكم", en: "Stores with a dashboard" },
+      desc: { ar: "تدير منتجاتك وطلباتك بنفسك، من غير سطر كود واحد.", en: "Run your products and orders yourself, without a single line of code." }
     },
     {
-      icon: "message-square",
-      title: "صفحات طلب واتساب",
-      desc: "تحويل المحادثة لطلب منظم ومؤتمت مع متابعة حالة الطلب"
+      index: "03",
+      title: { ar: "طلبات واتساب", en: "WhatsApp ordering" },
+      desc: { ar: "الطلب يوصل منظم ومؤتمت — من المحادثة للتسليم.", en: "Orders arrive structured and automated — from chat to delivery." }
     }
   ],
-
-  // Process Steps
   process: [
-    { step: "01", title: "المقابلة", desc: "نفهم براندك، جمهورك، وأهدافك بجلسة استراتيجية مركزة" },
-    { step: "02", title: "التصميم", desc: "Wireframes → UI System متكامل مع Design Tokens موحدة" },
-    { step: "03", title: "البناء", desc: "كود نظيف، أنيميشن GSAP، أداء 90+، SEO تقني كامل" },
-    { step: "04", title: "التسليم", desc: "لوحة تحكم + كود مصدر مفتوح + تدريب على الإدارة" }
-  ],
-
-  // Why Me
-  whyMe: [
-    "تسليم سريع (أسبوعين - شهر حسب حجم المشروع)",
-    "لوحة تحكم تديرها أنت بلا سطر كود واحد",
-    "كود آمن، نظيف، ومفتوح المصدر بالكامل لك",
-    "دعم RTL واللغة العربية أولاً في كل تفصيل",
-    "ملفات المصدر كاملة (Figma + Code) عند التسليم"
-  ],
-
-  // Skills for Marquee
-  skills: [
-    "HTML", "CSS", "JavaScript", "TypeScript",
-    "React", "Next.js", "Three.js", "GSAP",
-    "Tailwind CSS", "Supabase", "Firebase",
-    "UI Design", "Motion Design", "Figma",
-    "Git", "Vite", "PWA", "SEO"
-  ],
-
-  // SEO / Meta
-  meta: {
-    description: "Dr_M - طالب برمجة وتصميم (18 سنة). أبني مواقع براند مميزة، متاجر بلوحة تحكم، وصفحات طلب واتساب. تواصل على واتساب.",
-    ogImage: "/og-image.jpg",
-    twitterCard: "summary_large_image"
-  }
+    { index: "01", title: { ar: "المكالمة", en: "The call" }, desc: { ar: "نفهم البراند والجمهور والهدف.", en: "We understand the brand, the audience, the goal." } },
+    { index: "02", title: { ar: "التصميم", en: "Design" }, desc: { ar: "اتجاه بصري واحد قوي، مش قوالب.", en: "One strong visual direction, no templates." } },
+    { index: "03", title: { ar: "البناء", en: "Build" }, desc: { ar: "كود نظيف، حركة GSAP، أداء عالي.", en: "Clean code, GSAP motion, high performance." } },
+    { index: "04", title: { ar: "التسليم", en: "Handover" }, desc: { ar: "لوحة تحكم والمصدر كله ليك.", en: "A dashboard and the full source, all yours." } }
+  ]
 };

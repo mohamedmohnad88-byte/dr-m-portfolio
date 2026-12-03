@@ -5,13 +5,6 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true
-      }
-    },
     rollupOptions: {
       output: {
         manualChunks: undefined,
@@ -21,8 +14,5 @@ export default defineConfig({
       }
     }
   },
-  server: {
-    port: 3000,
-    open: true
-  }
+  server: { port: 3000 }
 });
