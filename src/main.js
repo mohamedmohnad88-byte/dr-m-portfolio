@@ -20,12 +20,26 @@ const I18N = {
     'hero.scroll': 'اسكرول',
     'hero.foot': 'موقع شخصي — مجلد ٠٣',
     'marquee': 'هوية بصرية ◦ مواقع براند ◦ متاجر إلكترونية ◦ طلبات واتساب ◦ عربي أولاً ◦ أداء سريع ◦ ',
-    'work.label': '٠١ — شغل مختار',
-    'work.live': 'شوف لايف',
+    'dirs.label': '٠١ — اتجاهات تصميم',
+    'dirs.title': 'نفس الإتقان، لكل مجال شكله.',
+    'dirs.note': 'اتجاهات تصميم توضيحية، مش عملاء حقيقيين.',
+    'dirs.badge': 'اتجاه تصميم',
+    'start.label': '٠٢ — ابدأ مشروعك',
+    'start.title': 'أسئلة قصيرة، وبعدين نتكلم.',
+    'flow.step': 'سؤال',
+    'flow.back': 'رجوع',
+    'flow.next': 'التالي',
+    'flow.skip': 'تخطي',
+    'flow.restart': 'ابدأ من جديد',
+    'flow.summary': 'ملخص مشروعك',
+    'flow.send': 'ابعته على واتساب',
+    'flow.hint': 'هيفتح واتساب والرسالة جاهزة.',
+    'flow.none': 'مش محدد',
+    'flow.msgHead': 'أهلاً Dr_M، حابب نبدأ مشروع. ده ملخصي:',
     'manifesto': 'الناس بتحكم على البراند بتاعك في أول تلات ثواني. أنا بخلي التلات ثواني دول يشتغلوا ليك.',
-    'services.label': '٠٢ — اللي بقدمه',
-    'process.label': '٠٣ — الخطوات',
-    'contact.label': '٠٤ — تواصل',
+    'services.label': '٠٣ — اللي بقدمه',
+    'process.label': '٠٤ — الخطوات',
+    'contact.label': '٠٥ — تواصل',
     'contact.h2a': 'عندك براند؟',
     'contact.h2b': 'خلّينا نتكلم.',
     'contact.cta': 'واتساب',
@@ -47,12 +61,26 @@ const I18N = {
     'hero.scroll': 'SCROLL',
     'hero.foot': 'PERSONAL SITE — VOL. 03',
     'marquee': 'VISUAL IDENTITY ◦ BRAND WEBSITES ◦ ONLINE STORES ◦ WHATSAPP ORDERS ◦ ARABIC FIRST ◦ FAST PERFORMANCE ◦ ',
-    'work.label': '01 — SELECTED WORK',
-    'work.live': 'VIEW LIVE',
+    'dirs.label': '01 — DESIGN DIRECTIONS',
+    'dirs.title': 'Same craft, a different look for every field.',
+    'dirs.note': 'Illustrative design directions, not real clients.',
+    'dirs.badge': 'DESIGN DIRECTION',
+    'start.label': '02 — START YOUR PROJECT',
+    'start.title': 'A few short questions, then we talk.',
+    'flow.step': 'QUESTION',
+    'flow.back': 'Back',
+    'flow.next': 'Next',
+    'flow.skip': 'Skip',
+    'flow.restart': 'Start over',
+    'flow.summary': 'YOUR PROJECT SUMMARY',
+    'flow.send': 'Send on WhatsApp',
+    'flow.hint': 'Opens WhatsApp with the message ready.',
+    'flow.none': 'Not specified',
+    'flow.msgHead': 'Hi Dr_M, I want to start a project. My summary:',
     'manifesto': 'People judge your brand in the first three seconds. I make those three seconds work for you.',
-    'services.label': '02 — WHAT I DO',
-    'process.label': '03 — THE PROCESS',
-    'contact.label': '04 — CONTACT',
+    'services.label': '03 — WHAT I DO',
+    'process.label': '04 — THE PROCESS',
+    'contact.label': '05 — CONTACT',
     'contact.h2a': 'Got a brand?',
     'contact.h2b': "Let's talk.",
     'contact.cta': 'WhatsApp',
@@ -82,29 +110,24 @@ function applyLang() {
   document.getElementById('lang-toggle').textContent = dict['toggle'];
   renderLists();
   buildManifesto();
+  renderFlow();
 }
 
 function renderLists() {
-  const wl = document.getElementById('work-list');
-  wl.innerHTML = '';
-  CONFIG.work.forEach(item => {
-    const a = document.createElement('a');
-    a.className = 'work-row';
-    a.href = item.liveUrl;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.innerHTML = `
-      <span class="work-index">${item.index}</span>
-      <span>
-        <span class="work-title">${item.title[lang]}</span>
-        <span class="work-live">${I18N[lang]['work.live']} ↗</span>
-      </span>
-      <span class="work-meta">
-        <span class="work-cat">${item.category[lang]}</span><br>
-        <span class="work-year">${item.year}</span>
-      </span>
-      <span class="work-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="1.2"/></svg></span>`;
-    wl.appendChild(a);
+  const dg = document.getElementById('dirs-grid');
+  dg.innerHTML = '';
+  CONFIG.directions.forEach(d => {
+    const card = document.createElement('article');
+    card.className = `dir-card tone-${d.tone} f-${d.font}`;
+    card.innerHTML = `
+      <div class="dir-top"><span class="dir-index">${d.index}</span><span class="dir-badge">${I18N[lang]['dirs.badge']}</span></div>
+      <div class="dir-word">${d.word[lang]}</div>
+      <div class="dir-bottom">
+        <h3 class="dir-name">${d.name[lang]}</h3>
+        <p class="dir-desc">${d.desc[lang]}</p>
+        <ul class="dir-tags">${d.tags[lang].map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>`;
+    dg.appendChild(card);
   });
 
   const sl = document.getElementById('services-list');
@@ -277,7 +300,7 @@ function initMotion() {
   });
 
   // section reveals
-  gsap.utils.toArray('.sec-label, .work-row, .service-row, .process-cell').forEach(el => {
+  gsap.utils.toArray('.sec-label, .sec-title, .sec-note, .dir-card, .service-row, .process-cell, .flow').forEach(el => {
     gsap.from(el, {
       opacity: 0,
       y: 30,
@@ -300,6 +323,130 @@ function initMotion() {
   const items = track.querySelector('.marquee-items');
   for (let i = 0; i < 5; i++) track.appendChild(items.cloneNode(true));
   gsap.to(track, { xPercent: -16.66, duration: 22, ease: 'none', repeat: -1 });
+}
+
+/* ---------- start-your-project flow ---------- */
+const flow = { size: null, step: 0, answers: [] };
+
+function flowSteps() {
+  const Q = CONFIG.quiz;
+  const list = flow.size === 'big' ? Q.big : Q.small;
+  return [{ id: 'size', type: 'size', k: Q.size.k, q: Q.size.q }, ...list];
+}
+
+function renderFlow() {
+  const root = document.getElementById('flow');
+  if (!root) return;
+  const Q = CONFIG.quiz;
+  const steps = flowSteps();
+  const total = steps.length;
+  const dict = I18N[lang];
+  root.innerHTML = '';
+
+  if (flow.step >= total) {
+    renderSummary(root, steps);
+    return;
+  }
+  const s = steps[flow.step];
+  const body = document.createElement('div');
+  body.className = 'flow-body';
+  const pad = n => String(n).padStart(2, '0');
+  body.innerHTML = `
+    <div class="flow-meta mono"><span>${dict['flow.step']} ${pad(flow.step + 1)} / ${pad(total)}</span><span class="flow-bar"><i style="width:${(flow.step / total) * 100}%"></i></span></div>
+    <h3 class="flow-q">${s.q[lang]}</h3>
+    <div class="flow-opts" id="flow-opts"></div>
+    <div class="flow-nav"></div>`;
+  root.appendChild(body);
+  const opts = body.querySelector('#flow-opts');
+  const nav = body.querySelector('.flow-nav');
+
+  const pick = (value, extra) => {
+    if (s.type === 'size') {
+      if (flow.size !== extra) flow.answers = [];
+      flow.size = extra;
+    }
+    flow.answers[flow.step] = { k: s.k[lang], kObj: s.k, v: value };
+    flow.step += 1;
+    renderFlow();
+    animateFlow();
+  };
+
+  if (s.type === 'size') {
+    Q.size.options.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt opt-big';
+      b.innerHTML = `<span class="opt-label">${o.label[lang]}</span><span class="opt-desc">${o.desc[lang]}</span>`;
+      b.addEventListener('click', () => pick(o.label, o.id));
+      opts.appendChild(b);
+    });
+  } else if (s.type === 'text') {
+    const wrap = document.createElement('div');
+    wrap.className = 'flow-text';
+    wrap.innerHTML = `<input type="text" class="flow-input" maxlength="80" placeholder="${s.ph[lang]}">`;
+    opts.appendChild(wrap);
+    const input = wrap.querySelector('input');
+    const go = () => pick(input.value.trim() ? { ar: input.value.trim(), en: input.value.trim() } : { ar: I18N.ar['flow.none'], en: I18N.en['flow.none'] });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    const next = document.createElement('button');
+    next.className = 'pill';
+    next.textContent = dict['flow.next'];
+    next.addEventListener('click', go);
+    opts.appendChild(next);
+  } else {
+    const list = s.type === 'industries' ? Q.industries : s.type === 'styles' ? Q.styles : s.options;
+    list.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = `<span class="opt-label">${o[lang]}</span>`;
+      b.addEventListener('click', () => pick(o));
+      opts.appendChild(b);
+    });
+  }
+
+  if (flow.step > 0) {
+    const back = document.createElement('button');
+    back.className = 'ghost mono';
+    back.textContent = '← ' + dict['flow.back'];
+    back.addEventListener('click', () => { flow.step -= 1; renderFlow(); animateFlow(); });
+    nav.appendChild(back);
+  }
+}
+
+function renderSummary(root, steps) {
+  const dict = I18N[lang];
+  const card = document.createElement('div');
+  card.className = 'flow-body summary';
+  const rows = steps.map((s, i) => {
+    const a = flow.answers[i];
+    return a ? { k: s.k[lang], v: a.v[lang] } : null;
+  }).filter(Boolean);
+  card.innerHTML = `
+    <p class="mono summary-label">${dict['flow.summary']}</p>
+    <dl class="summary-list">${rows.map(r => `<div><dt class="mono">${r.k}</dt><dd>${r.v}</dd></div>`).join('')}</dl>
+    <div class="summary-actions">
+      <a class="circle-cta big" id="cta-flow" href="#" target="_blank" rel="noopener">
+        <span class="circle-cta-label">${dict['flow.send']}</span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+      <div class="summary-side">
+        <p class="cta-note mono">${dict['flow.hint']}</p>
+        <button class="ghost mono" id="flow-restart">↺ ${dict['flow.restart']}</button>
+      </div>
+    </div>`;
+  root.appendChild(card);
+  const msg = dict['flow.msgHead'] + '\n' + rows.map(r => `- ${r.k}: ${r.v}`).join('\n');
+  card.querySelector('#cta-flow').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  card.querySelector('#flow-restart').addEventListener('click', () => {
+    flow.size = null; flow.step = 0; flow.answers = [];
+    renderFlow(); animateFlow();
+  });
+}
+
+function animateFlow() {
+  const el = document.querySelector('#flow .flow-body');
+  if (!el || reduced) return;
+  gsap.fromTo(el.children, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' });
+  gsap.delayedCall(0.1, () => ScrollTrigger.refresh());
 }
 
 /* ---------- boot ---------- */
