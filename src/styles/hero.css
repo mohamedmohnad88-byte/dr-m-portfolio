@@ -1,0 +1,373 @@
+/* hero.css - Hero Section Styles */
+
+/* ========================================
+   Hero Layout
+   ======================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--container-padding);
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2xl);
+}
+
+/* ========================================
+   Three.js Background
+   ======================================== */
+.three-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-bg);
+  background: var(--bg);
+}
+
+/* ========================================
+   Binary Lens Canvas
+   ======================================== */
+.binary-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.binary-lens.active {
+  opacity: 1;
+}
+
+/* ========================================
+   Hooded Figure
+   ======================================== */
+.hooded-figure {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.hooded-figure.visible {
+  opacity: 1;
+}
+
+.hooded-figure svg {
+  display: block;
+  filter: drop-shadow(0 0 60px var(--gold)) drop-shadow(0 0 100px rgba(255, 215, 0, 0.3));
+  animation: figureFloat 6s ease-in-out infinite;
+}
+
+@keyframes figureFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hooded-figure svg {
+    animation: none;
+  }
+}
+
+/* ========================================
+   Hero Headline
+   ======================================== */
+.hero-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.hero-headline.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.headline-main {
+  font-family: var(--font-display);
+  font-weight: var(--weight-extrabold);
+  font-size: var(--text-5xl);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--fg) 0%, var(--cyan) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+:root[dir="ltr"] .headline-main {
+  letter-spacing: -0.04em;
+}
+
+.headline-sub {
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-lg);
+  color: var(--fg-muted);
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+/* Scramble Effect */
+.scramble-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px) rotateX(90deg);
+  animation: scrambleReveal 0.6s var(--ease-out) forwards;
+}
+
+@keyframes scrambleReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* Typewriter Cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--cyan);
+  margin-left: 4px;
+  animation: cursorBlink 1s ease-in-out infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes cursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ========================================
+   Hero Marquee
+   ======================================== */
+.hero-marquee {
+  width: 100%;
+  max-width: 100%;
+  margin: var(--space-lg) 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.hero-marquee.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-marquee .marquee {
+  mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.hero-marquee .marquee::before,
+.hero-marquee .marquee::after {
+  display: none;
+}
+
+.hero-marquee .marquee-item {
+  font-size: var(--text-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-dim);
+}
+
+.hero-marquee .marquee-item:hover {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+/* ========================================
+   Hero CTA
+   ======================================== */
+.hero-cta {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+  transition-delay: 200ms;
+}
+
+.hero-cta.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-cta .btn {
+  min-width: 280px;
+}
+
+/* ========================================
+   Scroll Indicator (Hero Specific)
+   ======================================== */
+.hero .scroll-indicator {
+  position: absolute;
+  bottom: var(--space-2xl);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ========================================
+   Responsive Hero
+   ======================================== */
+@media (max-width: 1024px) {
+  .headline-main {
+    font-size: var(--text-4xl);
+  }
+
+  .headline-sub {
+    font-size: var(--text-base);
+  }
+
+  .hooded-figure svg {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-inner {
+    gap: var(--space-xl);
+  }
+
+  .headline-main {
+    font-size: var(--text-3xl);
+  }
+
+  .headline-sub {
+    font-size: var(--text-sm);
+    padding: 0 var(--space-md);
+  }
+
+  .hooded-figure svg {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-marquee {
+    margin: var(--space-md) 0;
+  }
+
+  .hero-marquee .marquee-item {
+    font-size: 0.65rem;
+    padding: 4px 12px;
+  }
+
+  .hero-cta .btn {
+    min-width: 100%;
+    max-width: 320px;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .headline-main {
+    font-size: clamp(2.2rem, 12vw, 3rem);
+  }
+
+  .hooded-figure svg {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* ========================================
+   Reduced Motion Hero
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-headline,
+  .hero-marquee,
+  .hero-cta {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hooded-figure {
+    opacity: 1 !important;
+  }
+
+  .binary-lens {
+    opacity: 1 !important;
+  }
+
+  .typewriter-cursor {
+    animation: none;
+    opacity: 0;
+  }
+
+  .scramble-char {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-marquee .marquee-track {
+    animation: none;
+  }
+}
+
+.hero .scroll-indicator{display:none!important}
+/* Figure: head and shoulders, anchored to the bottom */
+.hooded-figure{position:fixed;top:auto;bottom:0;left:50%;transform:translateX(-50%);height:52vh;width:auto;aspect-ratio:400/560;max-width:92vw;z-index:1}
+.hooded-figure svg{width:100%;height:100%;filter:none;animation:none;display:block}
+.hero-content{align-items:flex-end;padding-bottom:max(var(--space-xl),5vh)}
+.hero-inner{gap:var(--space-md)}
+.headline-main{filter:drop-shadow(0 4px 24px rgba(0,0,0,.7))}
+@media (min-width:1025px){
+  .hooded-figure{left:30%;height:94vh;max-width:none;top:auto}
+  .hero-content{align-items:center;padding-bottom:var(--space-2xl)}
+  .hero-inner{width:48%;margin-left:auto;margin-right:0;max-width:none}
+  .hero-marquee{max-width:100%}
+}
+@media (max-width:1024px){ .hooded-figure{bottom:auto;top:4vh;height:50vh} .hero{align-items:flex-end} }
+.hooded-figure svg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+:root[dir="ltr"] .headline-main{font-size:clamp(2.6rem,6.2vw,5.6rem)}
+.headline-main{max-width:100%}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8c00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <!-- Honey jar silhouette -->
+  <g fill="none" stroke="url(#accent1)" stroke-width="2" opacity="0.6">
+    <path d="M300 180 L280 380 Q280 420 320 420 L380 420 Q420 420 420 380 L400 180 Z"/>
+    <ellipse cx="340" cy="180" rx="40" ry="10"/>
+    <path d="M320 180 Q340 150 360 180"/>
+  </g>
+  <!-- Honey drips -->
+  <g fill="url(#accent1)" opacity="0.8">
+    <ellipse cx="340" cy="300" rx="8" ry="15"/>
+    <ellipse cx="335" cy="340" rx="6" ry="12"/>
+    <ellipse cx="345" cy="370" rx="5" ry="10"/>
+  </g>
+  <!-- Hexagons pattern -->
+  <g stroke="url(#accent1)" stroke-width="0.5" fill="none" opacity="0.1">
+    <path d="M200 100 L225 90 L250 100 L250 120 L225 130 L200 120 Z"/>
+    <path d="M250 100 L275 90 L300 100 L300 120 L275 130 L250 120 Z"/>
+    <path d="M225 130 L250 120 L250 140 L225 150 L200 140 L200 120 Z"/>
+    <path d="M500 200 L525 190 L550 200 L550 220 L525 230 L500 220 Z"/>
+    <path d="M550 200 L575 190 L600 200 L600 220 L575 230 L550 220 Z"/>
+    <path d="M525 230 L550 220 L550 240 L525 250 L500 240 L500 220 Z"/>
+  </g>
+  <!-- Placeholder text -->
+  <text x="400" y="460" font-family="system-ui, sans-serif" font-size="14" fill="#8a8a9a" text-anchor="middle" opacity="0.5">موقع علامة عسل - Placeholder</text>
+</svg>

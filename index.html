@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030307">
+
+  <!-- Primary Meta -->
+  <title id="page-title">Dr_M | مطور ومصمم واجهات</title>
+  <meta name="description" content="Dr_M - طالب برمجة وتصميم (18 سنة). أبني مواقع براند مميزة، متاجر بلوحة تحكم، وصفحات طلب واتساب. تواصل على واتساب.">
+  <meta name="keywords" content="مطور ويب، مصمم واجهات، مواقع براند، متاجر إلكترونية، GSAP، Three.js، RTL">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dr_M | مطور ومصمم واجهات">
+  <meta property="og:description" content="طالب برمجة وتصميم (18 سنة). أبني مواقع براند مميزة، متاجر بلوحة تحكم، وصفحات طلب واتساب.">
+  <meta property="og:image" content="./og-image.jpg">
+  <meta property="og:url" content="https://dr-m.github.io/dr-m-portfolio/">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dr_M | مطور ومصمم واجهات">
+  <meta name="twitter:description" content="طالب برمجة وتصميم (18 سنة). أبني مواقع براند مميزة، متاجر بلوحة تحكم، وصفحات طلب واتساب.">
+  <meta name="twitter:image" content="./og-image.jpg">
+
+  <!-- Preload Critical Fonts -->
+
+  <!-- Preconnect CDNs -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
+
+  <!-- Critical CSS (inline) -->
+  <style>
+    :root{--bg:#030307;--fg:#f5f5f7;--muted:#8a8a9a;--cyan:#00ffff;--gold:#ffd700;--glass:rgba(255,255,255,.04);--border:rgba(255,255,255,.08)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:auto}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+    body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/hero.css">
+  <link rel="stylesheet" href="./src/styles/sections.css">
+  <link rel="stylesheet" href="./src/styles/animations.css">
+</head>
+<body>
+  <!-- Custom Cursor (Desktop) -->
+  <div id="custom-cursor" class="cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+  </div>
+
+  <!-- Language Toggle -->
+  <button id="lang-toggle" class="lang-toggle" aria-label="تبديل اللغة" aria-pressed="false">
+    <span class="lang-current" data-ar="عربي" data-en="EN">عربي</span>
+    <span class="lang-switch-icon" aria-hidden="true"></span>
+  </button>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero">
+    <!-- Three.js Background Canvas -->
+    <canvas id="three-bg" class="three-bg" aria-hidden="true"></canvas>
+
+    <!-- Binary Reveal Lens Canvas -->
+    <canvas id="binary-lens" class="binary-lens" aria-hidden="true"></canvas>
+
+    <!-- Hooded Figure SVG -->
+    <div id="hooded-figure" class="hooded-figure" aria-hidden="true"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-inner">
+        <!-- Headline -->
+        <h1 class="hero-headline" id="hero-headline">
+          <span class="headline-main" data-text="Dr_M">Dr_M</span>
+          <span class="headline-sub" data-ar="طالب برمجة وتصميم | بعمل مواقع تخلي براندك شكله غالي" data-en="Programming & Design Student | Building Premium Brand Websites">طالب برمجة وتصميم | بعمل مواقع تخلي براندك شكله غالي</span>
+        </h1>
+
+        <!-- Marquee Skills Strip -->
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="marquee-track" id="marquee-track"></div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="hero-cta">
+          <button id="whatsapp-cta" class="btn btn-magnetic btn-primary" data-magnetic="true">
+            <span class="btn-text" data-ar="كلمني على واتساب" data-en="Message on WhatsApp">كلمني على واتساب</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </span>
+            <span class="btn-glow" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" aria-hidden="true">
+          <span class="scroll-text" data-ar="استكشف" data-en="Explore">استكشف</span>
+          <svg class="scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main">
+    <!-- Section: What I Do -->
+    <section id="services" class="section section-services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag" data-ar="ما أفعله" data-en="What I Do">ما أفعله</span>
+          <h2 id="services-title" class="section-title glitch-text" data-text="أبني مواقع تبيع من أول نظرة">أبني مواقع تبيع من أول نظرة</h2>
+        </header>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: Work -->
+    <section id="work" class="section section-work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag" data-ar="أعمالي" data-en="Selected Work">أعمالي</span>
+          <h2 id="work-title" class="section-title glitch-text" data-text="مشروعين حقيقيين، نتائج حقيقية">مشروعين حقيقيين، نتائج حقيقية</h2>
+        </header>
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: How I Work -->
+    <section id="process" class="section section-process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag" data-ar="كيف أعمل" data-en="Process">كيف أعمل</span>
+          <h2 id="process-title" class="section-title glitch-text" data-text="من الفكرة للتسليم في 4 خطوات">من الفكرة للتسليم في 4 خطوات</h2>
+        </header>
+        <div class="process-timeline" id="process-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Section: Why Me -->
+    <section id="why-me" class="section section-why" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag" data-ar="لماذا أنا" data-en="Why Me">لماذا أنا</span>
+          <h2 id="why-title" class="section-title glitch-text" data-text="ليس مجرد مطور، شريك لنمو براندك">ليس مجرد مطور، شريك لنمو براندك</h2>
+        </header>
+        <div class="why-grid" id="why-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: Contact -->
+    <section id="contact" class="section section-contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card glass-panel">
+          <header class="section-header" style="text-align:center;margin-bottom:2rem">
+            <span class="section-tag" data-ar="تواصل" data-en="Contact">تواصل</span>
+            <h2 id="contact-title" class="section-title glitch-text" data-text="مستعد نبدأ مشروعك؟">مستعد نبدأ مشروعك؟</h2>
+          </header>
+          <p class="contact-desc" data-ar="أخبرني عن براندك وهدفك، وأرد عليك خلال 24 ساعة بخطة أولية وتكلفة تقديرية." data-en="Tell me about your brand and goal, I'll reply within 24h with a initial plan and estimate.">أخبرني عن براندك وهدفك، وأرد عليك خلال 24 ساعة بخطة أولية وتكلفة تقديرية.</p>
+          <button id="contact-whatsapp" class="btn btn-primary btn-lg btn-magnetic" data-magnetic="true">
+            <span class="btn-text" data-ar="ابدأ مشروعك على واتساب" data-en="Start Project on WhatsApp">ابدأ مشروعك على واتساب</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </span>
+            <span class="btn-glow" aria-hidden="true"></span>
+          </button>
+          <div class="contact-meta">
+            <span data-ar="عمر: 18 سنة | موقع: القاهرة، مصر" data-en="Age: 18 | Location: Cairo, Egypt">عمر: 18 سنة | موقع: القاهرة، مصر</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-name">Dr_M</span>
+          <p class="footer-tagline" data-ar="طالب برمجة وتصميم | بعمل مواقع تخلي براندك شكله غالي" data-en="Programming & Design Student | Building Premium Brand Websites">طالب برمجة وتصميم | بعمل مواقع تخلي براندك شكله غالي</p>
+        </div>
+        <nav class="footer-nav" aria-label="روابط سريعة">
+          <a href="#services" data-ar="ما أفعله" data-en="Services">ما أفعله</a>
+          <a href="#work" data-ar="أعمالي" data-en="Work">أعمالي</a>
+          <a href="#process" data-ar="كيف أعمل" data-en="Process">كيف أعمل</a>
+          <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+        </nav>
+        <div class="footer-social">
+          <a href="https://github.com/dr-m" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/dr-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://x.com/dr_m" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright" data-ar="© 2025 Dr_M. مبني بشغف، كود نظيف، ومصادر مفتوحة." data-en="© 2025 Dr_M. Built with passion, clean code, and open source.">© 2025 Dr_M. مبني بشغف، كود نظيف، ومصادر مفتوحة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Message Template (hidden) -->
+  <template id="whatsapp-template">
+    مرحباً Dr_M،\n\nأعجبتني أعمالك وأريد مناقشة مشروع لموقع:\n\n• نوع المشروع: [موقع براند / متجر إلكتروني / صفحة واتساب]\n• الهدف الرئيسي: \n• الميزانية التقريبية: \n• الموعد المطلوب: \n\nمتي متاح للكلام؟\n\nشكراً!
+  </template>
+
+  <!-- Main JS Entry -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

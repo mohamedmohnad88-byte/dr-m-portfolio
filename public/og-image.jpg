@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="og-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#030307;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0a12;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="og-text" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffd700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00ffff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <!-- Decorative grid -->
+  <g stroke="#00ffff" stroke-width="0.5" fill="none" opacity="0.1">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="250" x2="1200" y2="250"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="530" x2="1200" y2="530"/>
+    <line x1="150" y1="0" x2="150" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="650" y1="0" x2="650" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1050" y1="0" x2="1050" y2="630"/>
+  </g>
+  <!-- Hooded figure silhouette -->
+  <g fill="none" stroke="#ffd700" stroke-width="3" opacity="0.8" filter="url(#glow)">
+    <path d="M600 120 C600 120, 480 120, 480 200 C480 280, 440 340, 400 400 C340 480, 360 560, 420 610 C500 670, 560 690, 600 690 C640 690, 700 670, 740 610 C800 560, 820 480, 760 400 C720 340, 680 280, 680 200 C680 120, 600 120, 600 120 Z"/>
+  </g>
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Title -->
+  <text x="600" y="280" font-family="system-ui, sans-serif" font-weight="800" font-size="80" fill="url(#og-text)" text-anchor="middle" dominant-baseline="middle">Dr_M</text>
+  <!-- Subtitle -->
+  <text x="600" y="370" font-family="system-ui, sans-serif" font-weight="400" font-size="24" fill="#8a8a9a" text-anchor="middle" dominant-baseline="middle">طالب برمجة وتصميم | مواقع براند مميزة</text>
+  <!-- Tagline -->
+  <text x="600" y="500" font-family="system-ui, sans-serif" font-weight="500" font-size="18" fill="#00ffff" text-anchor="middle" dominant-baseline="middle">بناء مواقع تخلي براندك شكله غالي</text>
+</svg>
