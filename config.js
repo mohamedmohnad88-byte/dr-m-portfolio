@@ -1,7 +1,7 @@
 // config.js — single source of truth
 export const CONFIG = {
   name: "Dr_M",
-  whatsapp: "20XXXXXXXXXX", // placeholder — replace with the real number
+  whatsapp: "201037649432", // placeholder — replace with the real number
   whatsappMessage: {
     ar: "أهلاً Dr_M، شفت موقعك وعايز أكلمك عن مشروع.",
     en: "Hey Dr_M, I saw your site and want to talk about a project."
