@@ -461,3 +461,15 @@ applyLang();
 initWhatsApp();
 initLens();
 initMotion();
+
+
+/* motion videos: autoplay muted, pause off-screen, honour reduced motion */
+(function () {
+  const vids = Array.from(document.querySelectorAll('video.mv'));
+  const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm) { vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); }); return; }
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); });
+  }, { threshold: 0.05 });
+  vids.forEach((v) => { v.muted = true; io.observe(v); });
+})();

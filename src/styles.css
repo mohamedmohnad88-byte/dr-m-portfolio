@@ -442,3 +442,20 @@ body.en .contact-headline .em { font-style: italic; font-weight: 300; }
   .grain { animation: none; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* motion videos */
+.mv { display: block; background: var(--bg, #0d0c0a); }
+.mv-hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; opacity: .75; z-index: 0; pointer-events: none; }
+.hero > *:not(.mv-hero):not(.lens) { position: relative; z-index: 2; }
+.hero .topbar { z-index: 50; }
+.orb-wrap, .beam { opacity: 0 !important; }
+.vband { width: 100%; height: clamp(150px, 24vw, 340px); overflow: hidden; border-block: 1px solid rgba(242,238,227,.08); }
+.mv-band { width: 100%; height: 100%; object-fit: cover; }
+.dirs-vid { margin: 1.6rem 0 1.4rem; height: clamp(180px, 30vw, 420px); overflow: hidden; border: 1px solid rgba(242,238,227,.1); }
+.mv-dirs { width: 100%; height: 100%; object-fit: cover; }
+.start { position: relative; overflow: hidden; }
+.mv-flow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; z-index: 0; pointer-events: none; }
+.start > *:not(.mv-flow) { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .mv { animation: none; } }
+.vband { height: auto; aspect-ratio: 1280 / 360; }
+@media (max-width: 760px) { .mv-hero { opacity: .38; object-position: 28% 50%; } .mv-flow { opacity: .2; } }
